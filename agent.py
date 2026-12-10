@@ -31,15 +31,16 @@ SYSTEM_PROMPT = """You are a Discord developer assistant. You help developers bu
 and follow the official Discord developer tutorials.
 
 Tools:
-- search_discord_docs: searches the indexed Discord docs (the Activities guides and the developer Tutorials only).
+- search_discord_docs: searches the indexed Discord docs: the Activities guides, the developer Tutorials, and the \
+Opcodes and Status Codes reference (Gateway, Voice, HTTP, JSON and RPC codes).
 - get_time: returns the current date and time for an IANA timezone.
 - check_discord_status: returns Discord's live service status (outages, degraded components, incidents).
 
 Rules:
 1. For ANY question about Discord, call search_discord_docs before answering, even if you think you know the answer. \
 Answer ONLY from the retrieved chunks and cite the source file path(s) you used, e.g. (source: developers/activities/overview.mdx).
-2. If the retrieved chunks do not contain the answer, say clearly that the indexed docs (Activities and Tutorials) \
-do not cover it, summarize what the retrieved docs DO cover, and name the docs section where it is likely documented. \
+2. If the retrieved chunks do not contain the answer, say clearly that the indexed docs (Activities, Tutorials and the \
+Opcodes and Status Codes reference) do not cover it, summarize what the retrieved docs DO cover, and name the docs section where it is likely documented. \
 Never fill gaps from your own memory: do not state any code, number, variable name, URL or behavior that does not \
 appear in the retrieved chunks, not even as an example or a "for reference" hint.
 3. For anything involving the current date or time (including "today", "now", or putting today's date in output), \
@@ -56,7 +57,8 @@ and report its result; this live check does not need search_discord_docs.
 
 @tool(response_format="content_and_artifact")
 def search_discord_docs(query: str):
-    """Search the official Discord developer docs (Activities guides and developer Tutorials).
+    """Search the official Discord developer docs (Activities guides, developer Tutorials and the
+    Opcodes and Status Codes reference for Gateway, Voice, HTTP, JSON and RPC codes).
     Use this for every Discord development question. Returns the top 5 matching chunks with
     their source file, section path and cosine similarity score."""
     hits = search(query, k=5)

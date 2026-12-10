@@ -1,0 +1,53 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "checks": [],
+  "traces": [
+    {
+      "id": "Q2",
+      "type": "Docs only",
+      "thread": "q2-invalid-shard",
+      "question": "What is the Gateway Close Event code for Invalid Shard, and can you reconnect?",
+      "tool_calls": [
+        {
+          "name": "search_discord_docs",
+          "args": {
+            "query": "Gateway Close Event code Invalid Shard reconnect"
+          },
+          "retrieved_chunks": [
+            {
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.8243,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4007 | Invalid `seq` | The sequence sent when [resuming](https://discord.com/developers/docs/events/gateway-events#resume) the session was invalid. Reconne"
+            },
+            {
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.744,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4000 | Unknown error | We're not sure what went wrong. Try reconnecting? | true |\n| 4001 | Unknown opcode | You sent an invalid [Gateway opcode](https://di"
+            },
+            {
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.7409,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4014 | Disallowed intent(s) | You sent a disallowed intent for a [Gateway Intent](https://discord.com/developers/docs/events/gateway#gateway-intents). You "
+            },
+            {
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.7273,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Opcodes\n| Code | Name | Client Action | Description |\n|---|---|---|---|\n| 43 | Request Channel Info | Send | Request ephemeral channel data for channels in a guild. |\n\n###### Gateway Close Event Codes\n\nIn order to prevent broken reconnect loo"
+            },
+            {
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.7022,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Opcodes\n\n###### Gateway Opcodes\n| Code | Name | Client Action | Description |\n|---|---|---|---|\n| 0 | Dispatch | Receive | An event was dispatched. |\n| 1 | Heartbeat | Send/Receive | Fired periodically by the client to keep the connection ali"
+            }
+          ]
+        }
+      ],
+      "final_answer": "The Gateway Close Event code for **Invalid shard** is **4010**. \n\nAccording to the documentation, you **cannot** reconnect (`Reconnect` value is `false`), as you sent an invalid shard when identifying.\n\n(source: developers/topics/opcodes-and-status-codes.mdx)"
+    }
+  ]
+}

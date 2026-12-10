@@ -1,0 +1,53 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "checks": [],
+  "traces": [
+    {
+      "id": "Q2",
+      "type": "Docs only",
+      "thread": "q2-invalid-shard",
+      "question": "What is the Gateway Close Event code for Invalid Shard, and can you reconnect?",
+      "tool_calls": [
+        {
+          "name": "search_discord_docs",
+          "args": {
+            "query": "Gateway Close Event code Invalid Shard reconnect"
+          },
+          "retrieved_chunks": [
+            {
+              "source": "developers/activities/how-activities-work.mdx",
+              "header_path": "Activity Lifecycle",
+              "score": 0.6737,
+              "preview": "How Activities Work\nSection: Activity Lifecycle\n\n5. **Disconnection and Errors:** Receiving a `[CLOSE, {message: string, code: number}]` message indicates an error or a need to restart the connection process.\n6. **Sending Errors or Close Requests:** To communicate an error or request a close from th"
+            },
+            {
+              "source": "developers/tutorials/hosting-on-cloudflare-workers.mdx",
+              "header_path": "Code deep dive",
+              "score": 0.6403,
+              "preview": "Hosting a Reddit API Discord app on Cloudflare Workers\nSection: Code deep dive\n\n```js\n/**\n * Main route for all requests sent from Discord.  All incoming messages will\n * include a JSON payload described here:\n * /developers/docs/interactions/receiving-and-responding#interaction-object\n */\nrouter.po"
+            },
+            {
+              "source": "developers/activities/development-guides/production-readiness.mdx",
+              "header_path": "Static IP Addresses",
+              "score": 0.6204,
+              "preview": "Production Readiness\nSection: Static IP Addresses\n\nIf your application's server is utilizing a dynamically assigned IP address (this is standard for cloud functions), there is a non-zero chance that you will inherit from a previous bad actor an IP address which has been banned by Cloudflare. In this"
+            },
+            {
+              "source": "developers/activities/development-guides/local-development.mdx",
+              "header_path": "Run Your Application Locally > Running Your Application Through A Network Tunnel",
+              "score": 0.6168,
+              "preview": "Local Development\nSection: Run Your Application Locally > Running Your Application Through A Network Tunnel\n\n**Info:**\nYour web server can be HTTP and your network tunnel can upgrade the connection to HTTPS.\n\nIf using cloudflared, you will run the following command, replace `3000` with your web serv"
+            },
+            {
+              "source": "developers/activities/development-guides/production-readiness.mdx",
+              "header_path": "Backward Compatibility",
+              "score": 0.6115,
+              "preview": "Production Readiness\nSection: Backward Compatibility\n\n#### New Commands\n\nWhen new commands become available in the embedded-app-sdk, those commands won't be supported by all Discord app versions. The new command will typically only be supported by newer Discord app versions. When an application trie"
+            }
+          ]
+        }
+      ],
+      "final_answer": "The indexed documentation (which covers Discord Activities and developer tutorials) does not contain information regarding Gateway Close Event codes for \"Invalid Shard\" or whether you can reconnect for that specific code. \n\nThe available documentation covers topics such as Activity lifecycle disconnections and errors, hosting on Cloudflare Workers, production readiness, and local development, but does not include the full reference list of Gateway close codes. You can likely find this documented in the main Discord API Gateway documentation section on Close Event Codes."
+    }
+  ]
+}

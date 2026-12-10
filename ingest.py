@@ -12,6 +12,7 @@ DOCS_URL = "https://discord.com/developers/docs/"
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 150
 MAX_CODE_CHUNK = 2400
+EXTRA_FILES = ["developers/topics/opcodes-and-status-codes.mdx"]
 
 COMPONENTS = (
     "CardGroup|Card|Info|Warning|Tip|Note|Check|Danger|Callout|AccordionGroup|Accordion|"
@@ -37,7 +38,8 @@ RULE_RE = re.compile(r"^\s*(-{3,}|\*{3,}|_{3,})\s*$", re.M)
 def find_files() -> list[Path]:
     activities = sorted((DOCS_ROOT / "developers" / "activities").rglob("*.mdx"))
     tutorials = sorted((DOCS_ROOT / "developers" / "tutorials").glob("*.mdx"))
-    return activities + tutorials
+    extra = [DOCS_ROOT / rel for rel in EXTRA_FILES]
+    return activities + tutorials + extra
 
 
 def page_url(path: Path) -> str:
@@ -89,6 +91,10 @@ def replace_open_tag(match: re.Match, url: str) -> str:
     return "\n" + " ".join(parts) + "\n" if parts else ""
 
 
+def tidy_table_row(row: str) -> str:
+    return re.sub(r"-{4,}", "---", re.sub(r" {2,}", " ", row))
+
+
 def clean_prose(text: str, url: str) -> str:
     text = IMPORT_RE.sub("", text)
     text = ICON_PROP_RE.sub("", text)
@@ -101,6 +107,7 @@ def clean_prose(text: str, url: str) -> str:
     text = RULE_RE.sub("", text)
     text = html.unescape(text)
     lines = [line.strip() for line in text.splitlines()]
+    lines = [tidy_table_row(line) if line.startswith("|") else line for line in lines]
     return "\n".join(lines)
 
 
@@ -163,12 +170,29 @@ code_splitter = RecursiveCharacterTextSplitter(
 )
 
 
+def split_table(table: str, heading: str) -> list[str]:
+    lines = table.splitlines()
+    prefix = ([heading] if heading else []) + lines[:2]
+    pieces, rows = [], []
+    for row in lines[2:]:
+        if rows and len("\n".join(prefix + rows + [row])) > CHUNK_SIZE:
+            pieces.append("\n".join(prefix + rows))
+            rows = []
+        rows.append(row)
+    pieces.append("\n".join(prefix + rows))
+    return pieces
+
+
 def chunk_section(section: str) -> list[str]:
-    units = []
+    units, heading = [], ""
     for unit in split_units(section):
         is_code = unit.startswith(("```", "~~~"))
+        if unit.startswith("####"):
+            heading = unit.splitlines()[0]
         if is_code and len(unit) > MAX_CODE_CHUNK:
             units.extend(code_splitter.split_text(unit))
+        elif unit.startswith("|") and len(unit) > CHUNK_SIZE:
+            units.extend(split_table(unit, heading))
         elif not is_code and len(unit) > CHUNK_SIZE:
             units.extend(prose_splitter.split_text(unit))
         else:
@@ -190,7 +214,7 @@ def build_chunks(path: Path) -> list[dict]:
     meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
     url = page_url(path)
     title = meta.get("title", path.stem)
-    category = "activities" if "activities" in path.parts else "tutorials"
+    category = path.relative_to(DOCS_ROOT / "developers").parts[0]
     source = path.relative_to(DOCS_ROOT).as_posix()
 
     chunks = []
@@ -232,7 +256,7 @@ def main():
     )
 
     lengths = [len(t) for t in texts]
-    by_category = {cat: sum(c["metadata"]["category"] == cat for c in chunks) for cat in ("activities", "tutorials")}
+    by_category = {cat: sum(c["metadata"]["category"] == cat for c in chunks) for cat in ("activities", "tutorials", "topics")}
     print(f"Files indexed:        {len(files)}")
     print(f"Chunks:               {len(chunks)} {by_category}")
     print(f"Average chunk length: {sum(lengths) / len(lengths):.0f} chars (min {min(lengths)}, max {max(lengths)})")

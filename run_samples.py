@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 from datetime import datetime
@@ -45,6 +46,13 @@ def run_turn(app, sample: dict) -> dict:
     return {**sample, **ask(app, sample["question"], sample["thread"])}
 
 
+CODES_FILE = "developers/topics/opcodes-and-status-codes.mdx"
+
+
+def sources(trace: dict) -> set[str]:
+    return {chunk["source"] for call in trace["tool_calls"] for chunk in call.get("retrieved_chunks", [])}
+
+
 def check(traces: list[dict]) -> list[str]:
     today = datetime.now(ZoneInfo(DEFAULT_TIMEZONE))
     date_formats = {today.strftime("%Y-%m-%d"), f"{today:%B} {today.day}, {today.year}", today.strftime("%d/%m/%Y")}
@@ -55,7 +63,8 @@ def check(traces: list[dict]) -> list[str]:
     results = [
         ("Q1 calls search_discord_docs", "search_discord_docs" in names["Q1"]),
         ("Q2 calls search_discord_docs", "search_discord_docs" in names["Q2"]),
-        ("Q2 does not invent the close code (4010 is not in the indexed docs)", "4010" not in by_id["Q2"]["final_answer"]),
+        ("Q2 states 4010 only if the codes reference was retrieved",
+         ("4010" in by_id["Q2"]["final_answer"]) == (CODES_FILE in sources(by_id["Q2"]))),
         ("get_time uses the default timezone when none is named",
          all(c["args"].get("timezone", DEFAULT_TIMEZONE) == DEFAULT_TIMEZONE
              for t in traces for c in t["tool_calls"] if c["name"] == "get_time")),
@@ -74,7 +83,8 @@ def check(traces: list[dict]) -> list[str]:
 
 def to_markdown(traces: list[dict], model: str, checks: list[str]) -> str:
     lines = [f"# Agent traces\n", f"Model: `{model}` | Run at: {datetime.now(ZoneInfo(DEFAULT_TIMEZONE)):%Y-%m-%d %H:%M %Z}\n"]
-    lines += ["## Checks\n", *[f"- {c}" for c in checks], ""]
+    if checks:
+        lines += ["## Checks\n", *[f"- {c}" for c in checks], ""]
     for t in traces:
         lines += [f"## {t['id']} ({t['type']})\n", f"**Thread:** `{t['thread']}`\n", f"**Question:** {t['question']}\n", "### Tool calls\n"]
         if not t["tool_calls"]:
@@ -93,22 +103,28 @@ def to_markdown(traces: list[dict], model: str, checks: list[str]) -> str:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run the sample questions and write traces.")
+    parser.add_argument("ids", nargs="*", help="sample ids to run, e.g. Q2 (default: all, with checks)")
+    parser.add_argument("--name", default="traces", help="output file name inside traces/ (default: traces)")
+    args = parser.parse_args()
+
+    selected = [s for s in SAMPLES if not args.ids or s["id"] in args.ids]
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     app = build_agent()
     save_graph_image(app)
 
     traces = []
-    for sample in SAMPLES:
+    for sample in selected:
         print(f"Running {sample['id']}: {sample['question'][:70]}")
         traces.append(run_turn(app, sample))
         print(f"  tools: {[(c['name'], c['args']) for c in traces[-1]['tool_calls']]}")
 
-    checks = check(traces)
+    checks = check(traces) if len(selected) == len(SAMPLES) else []
     TRACES_DIR.mkdir(exist_ok=True)
-    (TRACES_DIR / "traces.json").write_text(
+    (TRACES_DIR / f"{args.name}.json").write_text(
         json.dumps({"model": model, "checks": checks, "traces": traces}, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    (TRACES_DIR / "traces.md").write_text(to_markdown(traces, model, checks), encoding="utf-8")
+    (TRACES_DIR / f"{args.name}.md").write_text(to_markdown(traces, model, checks), encoding="utf-8")
     print("\n".join(checks))
     print(f"Traces written to {TRACES_DIR}")
 

@@ -4,6 +4,8 @@ A LangGraph agent that helps developers build **Discord Activities** and follow 
 It answers from the official [discord-api-docs](https://github.com/discord/discord-api-docs) using RAG, and has a second tool for the current date and time.
 Bonuses: a Streamlit chat UI and a live Discord status tool.
 
+**All the code is in one notebook, [`agent.ipynb`](agent.ipynb), committed with its outputs**, so every result below can be seen without running anything.
+
 | Piece | Choice |
 |---|---|
 | LLM | Google Gemini via `langchain-google-genai` (default `gemini-3.5-flash-lite`, configurable with `GEMINI_MODEL`) |
@@ -30,15 +32,20 @@ pip install -r requirements.txt
 copy .env.example .env
 # then edit .env and set GOOGLE_API_KEY (optionally GEMINI_MODEL)
 
-# 5. Build the vector index (./chroma_db)
-python ingest.py
+```
 
-# 6. Run the sample questions -> traces/traces.json, traces/traces.md, docs/agent_graph.png
-python run_samples.py
+Then **open `agent.ipynb` in VS Code, select the `.venv` kernel (top right: "Select Kernel" → Python Environments → `.venv`), and click Run All.**
+It builds `./chroma_db`, saves `docs/agent_graph.png`, runs every sample question, writes `traces/traces.json` and `traces/traces.md`, and shows the 11 checks.
+A full run makes about 15 Gemini calls.
 
-# 7. Chat in the browser (bonus) or in the terminal
+Optional:
+
+```powershell
+# run the notebook headlessly instead (needs: pip install nbconvert)
+jupyter nbconvert --to notebook --execute --inplace agent.ipynb
+
+# bonus 2: chat UI (after the notebook has built ./chroma_db)
 streamlit run app.py
-python agent.py
 ```
 
 The folder layout must be:
@@ -46,11 +53,8 @@ The folder layout must be:
 ```
 project/
 ├── discord-api-docs/      <- cloned docs (gitignored)
-├── ingest.py              <- cleaning, chunking, embedding, Chroma
-├── retriever.py           <- embedding model + Chroma query helper
-├── agent.py               <- tools + LangGraph agent + graph image
-├── run_samples.py         <- runs the sample questions, writes traces and checks
-├── app.py                 <- Streamlit chat UI (bonus 2)
+├── agent.ipynb            <- the whole project, sections 1-9 (committed with outputs)
+├── app.py                 <- Streamlit chat UI (bonus 2); runs the notebook's `app`-tagged cells
 ├── docs/agent_graph.png
 └── traces/traces.md, traces.json, invalid_shard_before.*, invalid_shard_after.*
 ```
@@ -61,7 +65,7 @@ project/
 - `discord-api-docs/developers/tutorials/*.mdx`: **4 files**
 - `discord-api-docs/developers/topics/opcodes-and-status-codes.mdx`: **1 extra file, beyond the assignment's scope**, added for the Invalid Shard question (see [Scope extension for Q2](#scope-extension-for-q2-before-vs-after))
 
-`python ingest.py` output:
+Output of notebook section 4, *Chunking*, and section 5, *Embeddings + Chroma*:
 
 ```
 Files indexed:        19
@@ -132,7 +136,7 @@ Follow the guide to build your first Activity using the Embedded App SDK.
 ## 4. Vector DB and distance metric
 
 **Chroma** (`chromadb.PersistentClient("./chroma_db")`), collection `discord_docs`, created with `metadata={"hnsw:space": "cosine"}`, which sets **cosine distance** explicitly.
-The tool reports `similarity = 1 - cosine_distance` for each hit. `ingest.py` rebuilds the collection from scratch every time it runs.
+The tool reports `similarity = 1 - cosine_distance` for each hit. Notebook section 5 reuses an existing `./chroma_db`. Set `REBUILD = True` in section 1 to rebuild it from scratch, for example after changing cleaning, chunking or `EXTRA_FILES`.
 
 ## 5. Sample questions and retrieved context
 
@@ -140,39 +144,39 @@ Top-5 chunks returned by Chroma for every `search_discord_docs` call in the fina
 
 ### Q1: "My embedded web app inside Discord gets blocked by the browser's Content Security Policy whenever it tries to fetch data from my external backend API. Why is this happening and how do I fix it?"
 
-Search 1: `"Content Security Policy fetch external backend API embedded web app activities"`
+Search 1: `"Content Security Policy CSP fetch external backend API embedded web app"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `activities/building-an-activity.mdx` | Step 5: Authorizing & authenticating users > Calling external resources from your activity | 0.722 |
-| 2 | `activities/how-activities-work.mdx` | Introduction | 0.685 |
-| 3 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Using the Activity Instance API | 0.683 |
-| 4 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Using the Activity Instance API | 0.679 |
-| 5 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.676 |
+| 1 | `activities/building-an-activity.mdx` | Step 5: Authorizing & authenticating users > Calling external resources from your activity | 0.719 |
+| 2 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.716 |
+| 3 | `activities/development-guides/networking.mdx` | Using External Resources | 0.698 |
+| 4 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.667 |
+| 5 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.666 |
 
-Search 2: `"Constructing a Full URL Using External Resources networking"`
+Search 2: `"Construct a Full URL networking URL mappings"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `activities/development-guides/networking.mdx` | Construct A Full URL | 0.814 |
-| 2 | `activities/development-guides.mdx` | Networking | 0.784 |
-| 3 | `activities/development-guides/networking.mdx` | Using External Resources | 0.750 |
-| 4 | `activities/development-guides/networking.mdx` | Using External Resources | 0.739 |
-| 5 | `activities/building-an-activity.mdx` | Step 5: Authorizing & authenticating users > Calling external resources from your activity | 0.715 |
+| 1 | `activities/development-guides/networking.mdx` | Construct A Full URL | 0.802 |
+| 2 | `activities/development-guides.mdx` | Networking | 0.748 |
+| 3 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.725 |
+| 4 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.724 |
+| 5 | `activities/building-an-activity.mdx` | Step 4: Running your app in Discord > Set up your Activity URL Mapping | 0.700 |
 
 > Key context (`networking.mdx`, Using External Resources): *"Activities in Discord are "sandboxed" via a Discord proxy. This is done to hide the users' IP addresses as well as block URLs from known malicious endpoints. To achieve this, the Discord Developer Portal has a section for configuring URL Mappings..."*
 
 ### Q2: "What is the Gateway Close Event code for Invalid Shard, and can you reconnect?"
 
-Search: `"Gateway Close Event Invalid Shard reconnect"`
+Search: `"Gateway Close Event code Invalid Shard reconnect"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.791 |
-| 2 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.700 |
-| 3 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.697 |
-| 4 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.676 |
-| 5 | `activities/how-activities-work.mdx` | Activity Lifecycle | 0.662 |
+| 1 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.824 |
+| 2 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.744 |
+| 3 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.741 |
+| 4 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.727 |
+| 5 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.702 |
 
 > The answer lives in `developers/topics/opcodes-and-status-codes.mdx`, which is **outside** the assignment's
 > Activities/Tutorials scope. That single file was added to the index for this question; see
@@ -198,25 +202,25 @@ Search: `"Linked Roles"`
 
 Turn 2: "Give me the .env variables needed for that tutorial, with a comment header containing today's date.". The agent resolved "that tutorial" from the thread history.
 
-Search 1: `"linked-roles-sample .env variables tutorial"`
+Search 1: `"Configuring App Metadata for Linked Roles env variables"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.728 |
-| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Trying it out > Creating the linked role | 0.710 |
-| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app | 0.709 |
-| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Remix the project | 0.703 |
-| 5 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.699 |
+| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.828 |
+| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app | 0.814 |
+| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Remix the project | 0.810 |
+| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Registering your metadata schema | 0.810 |
+| 5 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Trying it out > Creating the linked role | 0.809 |
 
-Search 2: `".env COOKIE_SECRET DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET"`
+Search 2: `".env DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET linked-roles-sample"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.795 |
-| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.779 |
-| 3 | `activities/building-an-activity.mdx` | Step 2: Creating an app > Fetch Your OAuth2 Credentials | 0.756 |
-| 4 | `activities/development-guides/networking.mdx` | Security Considerations | 0.750 |
-| 5 | `tutorials/hosting-on-cloudflare-workers.mdx` | Creating your Cloudflare Worker > Storing secrets | 0.741 |
+| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.820 |
+| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.807 |
+| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.773 |
+| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.769 |
+| 5 | `activities/building-an-activity.mdx` | Step 2: Creating an app > Fetch Your OAuth2 Credentials | 0.756 |
 
 > Key context (Configure your app): *"Copy the randomly generated UUID, and paste it into your `.env` as `COOKIE_SECRET`. Your `.env` should look something like this:"* followed by the intact code block with `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_TOKEN`, `DISCORD_REDIRECT_URI`, `COOKIE_SECRET`. Keeping code blocks whole during chunking is what makes this answer possible.
 
@@ -228,9 +232,9 @@ No retrieval: no tool was called.
 
 ![Agent graph](docs/agent_graph.png)
 
-`agent.py` builds a custom `StateGraph(MessagesState)`:
+Notebook section 7, *The LangGraph agent*, builds a custom `StateGraph(MessagesState)`:
 
-- **`agent` node**: Gemini (`temperature=0`) with the tools bound via `bind_tools`. A system prompt is prepended on every call. The node has a `RetryPolicy` with backoff for transient Gemini 5xx "high demand" errors.
+- **`agent` node**: Gemini with the tools bound via `bind_tools`. No temperature is set, because Gemini 3.x models use fixed sampling defaults and ignore it. A system prompt is prepended on every call. The node has a `RetryPolicy` with backoff for transient Gemini 5xx "high demand" errors.
 - **`tools` node**: LangGraph `ToolNode` that runs the requested tool calls.
 - **Routing**: `tools_condition` sends the flow to `tools` when the last AI message has tool calls, otherwise to `END`. `tools` always loops back to `agent`.
 - **Memory**: `MemorySaver` checkpointer keyed by `thread_id`, so Q4's turn 2 sees turn 1.
@@ -251,10 +255,10 @@ System prompt rules:
 
 ## 7. Agent traces
 
-Generated by `python run_samples.py` with model `gemini-3.5-flash-lite`. Every question runs in its own `thread_id`, except the two Linked Roles turns, which share one.
+Generated by notebook section 8, *Sample runs* (`run_question(None, "traces")`), with model `gemini-3.5-flash-lite`. Every question runs in its own `thread_id`, except the two Linked Roles turns, which share one.
 Full traces with the raw chunk previews: [traces/traces.md](traces/traces.md). Machine-readable version: [traces/traces.json](traces/traces.json).
 
-`run_samples.py` also checks the agent's behaviour automatically. Last run:
+Notebook section 9, *Checks*, verifies the agent's behaviour automatically. Last run:
 
 ```
 PASS  Q1 calls search_discord_docs
@@ -272,64 +276,40 @@ PASS  No core question calls check_discord_status
 
 | Q | Type | Thread | Tool calls (name + exact arguments) |
 |---|---|---|---|
-| Q1 | Docs only | `q1-csp` | `search_discord_docs({"query": "Content Security Policy fetch external backend API embedded web app activities"})`<br>`search_discord_docs({"query": "Constructing a Full URL Using External Resources networking"})` |
-| Q2 | Docs only | `q2-invalid-shard` | `search_discord_docs({"query": "Gateway Close Event Invalid Shard reconnect"})` |
-| Q3 | Time only | `q3-date` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 18:40:22 EET (UTC+0200)` |
+| Q1 | Docs only | `q1-csp` | `search_discord_docs({"query": "Content Security Policy CSP fetch external backend API embedded web app"})`<br>`search_discord_docs({"query": "Construct a Full URL networking URL mappings"})` |
+| Q2 | Docs only | `q2-invalid-shard` | `search_discord_docs({"query": "Gateway Close Event code Invalid Shard reconnect"})` |
+| Q3 | Time only | `q3-date` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:04:59 EET (UTC+0200)` |
 | Q4a | Both tools (turn 1) | `q4-linked-roles` | `search_discord_docs({"query": "Linked Roles"})` |
-| Q4b | Both tools (turn 2) | `q4-linked-roles` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 18:40:36 EET (UTC+0200)`<br>`search_discord_docs({"query": "linked-roles-sample .env variables tutorial"})`<br>`search_discord_docs({"query": ".env COOKIE_SECRET DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET"})` |
+| Q4b | Both tools (turn 2) | `q4-linked-roles` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:06:06 EET (UTC+0200)`<br>`search_discord_docs({"query": "Configuring App Metadata for Linked Roles env variables"})`<br>`search_discord_docs({"query": ".env DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET linked-roles-sample"})` |
 | Q5 | No tool | `q5-greeting` | _none_ |
 | Q6 | Bonus: live status tool | `q6-status` | `check_discord_status({})` → `Overall status: All Systems Operational (indicator: none)` |
 
 <details>
 <summary><b>Q1 final answer (CSP)</b></summary>
 
-Activities in Discord run inside an iframe that is sandboxed via a Discord proxy (e.g., `<YOUR_CLIENT_ID>.discordsays.com`). This proxy is designed to hide users' IP addresses and block URLs from known malicious endpoints, which causes direct fetch requests to external endpoints to be blocked by the browser's Content Security Policy (`blocked:csp`) (source: developers/activities/development-guides/networking.mdx).
+Activities in Discord are sandboxed via a Discord proxy to hide user and application IP addresses and to block malicious endpoints (source: developers/activities/development-guides/networking.mdx, developers/activities/development-guides/local-development.mdx). Because of this sandbox, your web app is restricted by a Content Security Policy (CSP), and direct requests to external URLs will fail (source: developers/activities/development-guides/local-development.mdx, developers/activities/development-guides/networking.mdx).
 
-Depending on whether you are trying to reach your own backend server or a third-party service, here is how you fix it:
+### How to Fix It
 
-### 1. If fetching from your own activity backend server
-Instead of using a relative URL or direct external URL, you should construct a full URL using your application's client ID and the Discord proxy domain (source: developers/activities/development-guides/networking.mdx):
+To allow your embedded app to communicate with your external backend API, you need to configure **URL Mappings** in the Discord Developer Portal:
 
-```javascript
-const protocol = `https`;
-const clientId = '<YOUR CLIENT ID>';
-const proxyDomain = 'discordsays.com';
-const resourcePath = '/foo/bar.jpg'; // or your API endpoint path
-const url = new URL(`${protocol}://${clientId}.${proxyDomain}${resourcePath}`);
-```
+1. Go to your application's settings in the [Discord Developer Portal](https://discord.com/developers/applications) and navigate to the **URL Mappings** section under **Activities** (source: developers/activities/development-guides/local-development.mdx).
+2. Configure a mapping by setting a **Prefix** (such as `/api`) and a **Target** (the external domain of your backend API, **omitting the protocol** like `https://`) (source: developers/activities/development-guides/local-development.mdx). 
+   * *Example:* If you want to reach `https://some-api.com`, set the `PREFIX` to `/api` and the `TARGET` to `some-api.com` (source: developers/activities/development-guides/local-development.mdx).
+3. Inside your application, make your network requests to the relative prefix path (e.g., `/api/v1/data`) rather than the absolute external URL. The request will then be forwarded securely through Discord's proxy to your backend API (source: developers/activities/development-guides/local-development.mdx).
 
-For example, given a client ID of `12345678`:
-* **Relative Path:** `/api/data`
-* **Full Path:** `https://12345678.discordsays.com/api/data`
-
-(source: developers/activities/development-guides/networking.mdx)
-
-### 2. If fetching from a third-party service or external library
-If a third-party library or external dependency attempts to make an HTTP request to an external non-sandboxed URL, you can bypass the CSP block using URL mappings and the Embedded App SDK's `patchUrlMappings` function (source: developers/activities/development-guides/networking.mdx):
-
-1. Configure your URL mappings in the Discord Developer Portal (source: developers/activities/development-guides/networking.mdx).
-2. Use the `patchUrlMappings` helper from `@discord/embedded-app-sdk` when initializing your app to transform external network requests to your defined mappings (source: developers/activities/development-guides/networking.mdx):
-
-```javascript
-import {patchUrlMappings} from '@discord/embedded-app-sdk';
-const isProd = process.env.NODE_ENV === 'production';
-
-async function setupApp() {
-  if (isProd) {
-    patchUrlMappings([{prefix: '/foo', target: 'foo.com'}]);
-  }
-  // start app initialization after this....
-}
-```
-
-*(Note: `patchUrlMappings` modifies your browser's global `fetch`, `WebSocket`, and `XMLHttpRequest.prototype.open` variables, so it should only be used when necessary for third-party modules or libraries) (source: developers/activities/development-guides/networking.mdx).*
+*(Note: If a third-party NPM module or library is trying to fetch a hardcoded non-sandboxed URL and causing a `blocked:csp` error, you can fork the library, use a post-install patch utility like `patch-package`, or use the Embedded App SDK's `patchUrlMappings` API) (source: developers/activities/development-guides/networking.mdx).*
 
 </details>
 
 <details open>
 <summary><b>Q2 final answer (Invalid Shard: not covered by the index)</b></summary>
 
-The Gateway Close Event code for an invalid shard is **4010**, and you **cannot** reconnect (`false` for reconnect) (source: developers/topics/opcodes-and-status-codes.mdx).
+The Gateway Close Event code for **Invalid shard** is **4010**. 
+
+According to the documentation, you **cannot** reconnect (the Reconnect value is `false`) because you sent an invalid shard when identifying.
+
+(source: developers/topics/opcodes-and-status-codes.mdx)
 
 </details>
 
@@ -343,11 +323,11 @@ Today's date is Thursday, December 10, 2026.
 <details open>
 <summary><b>Q4 turn 1 final answer (Linked Roles)</b></summary>
 
-Linked roles are a type of role in Discord that require a user to connect to a 3rd-party service and meet defined criteria set by an app. While the criteria can simply be connecting to that service, it can also be more narrow—such as having a verified account, specific stats, or more than a certain number of followers.
+Linked roles are a type of role in Discord that require a user to connect to 3rd-party services and meet specific defined criteria (such as simply connecting to the service, having a verified account, having certain stats, or having a minimum number of followers) (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx). 
 
-Apps can define their own role connection metadata, which server administrators can use to configure linked roles in servers where the app is installed. To support this, apps must set up an OAuth2 flow that allows users to authenticate and grant the required `role_connections.write` scope.
-
-(source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)
+To make this work:
+* Apps can define their own role connection metadata, allowing server admins to configure linked roles in servers where the app is installed (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).
+* Apps must set up an OAuth2 flow (including the `role_connections.write` scope) to let users authenticate and grant the required permissions (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).
 
 </details>
 
@@ -355,7 +335,8 @@ Apps can define their own role connection metadata, which server administrators 
 <summary><b>Q4 turn 2 final answer (both tools)</b></summary>
 
 ```env
-# 2026-12-10
+# Date: 2026-12-10
+
 DISCORD_CLIENT_ID: <your OAuth2 client Id>
 DISCORD_CLIENT_SECRET: <your OAuth2 client secret>
 DISCORD_TOKEN: <your bot token>
@@ -370,21 +351,21 @@ COOKIE_SECRET: <random generated UUID>
 <details open>
 <summary><b>Q5 final answer (no tool)</b></summary>
 
-Hello! I can help you build Discord Activities and follow official Discord developer tutorials, as well as look up information from the Discord developer docs (including the Activities guides, developer tutorials, and the Opcodes and Status Codes reference for Gateway, Voice, HTTP, JSON, and RPC). Just let me know what you're working on!
+Hello! I can help you build Discord Activities and follow the official Discord developer tutorials. Whether you have questions about the Activities guides, developer tutorials, or the Gateway, Voice, HTTP, JSON, and RPC opcodes and status codes reference, feel free to ask!
 
 </details>
 
 <details open>
 <summary><b>Q6 final answer (bonus: live status)</b></summary>
 
-Discord is currently fully operational. All systems and components are running normally with no active outages or incidents reported on discordstatus.com.
+Discord is currently operating normally with all systems operational and no active incidents or outages reported.
 
 </details>
 
 ### Scope extension for Q2: before vs after
 
 The Invalid Shard question is about **Gateway close codes**, which are not covered by the assignment's folders (`activities/`, `tutorials/`).
-The answer is in `developers/topics/opcodes-and-status-codes.mdx`, so **only that one file** was added to the index, beyond the assignment's scope, with metadata `category: "topics"` (`EXTRA_FILES` in `ingest.py`).
+The answer is in `developers/topics/opcodes-and-status-codes.mdx`, so **only that one file** was added to the index, beyond the assignment's scope, with metadata `category: "topics"` (`EXTRA_FILES` in notebook section 1, *Setup*).
 It is mostly large Markdown tables, which led to one chunking addition: tables longer than 1200 chars are split by rows, and each piece repeats the table's header row and nearest heading.
 Without that, the `4010 | Invalid shard | ... | false` row could end up in a chunk without the `Reconnect` column name.
 Index stats changed from 18 files / 255 chunks to 19 files / 286 chunks (activities 172 and tutorials 83 unchanged, topics 31).
@@ -438,7 +419,7 @@ Final answer:
 streamlit run app.py
 ```
 
-- Uses the **same agent** as `agent.py`, built once with `@st.cache_resource`.
+- Uses the **same agent** as the notebook. Streamlit can't run a notebook, so `app.py` reads `agent.ipynb` and executes only the code cells tagged `app` (sections 1, 5, 6 and 7: setup, retrieval, tools, agent). It does this once, with `@st.cache_resource`, so no agent code is duplicated outside the notebook.
 - Each browser session gets its own `thread_id` (`uuid4`, kept in `st.session_state`), so follow-up questions work. The sidebar has a **New conversation** button that starts a fresh thread.
 - Under every answer, a **"Tool calls"** expander shows each tool name, its exact JSON arguments, the tool output (time or status), and for searches the retrieved sources, sections and scores.
 - Tested headlessly with `streamlit.testing.v1.AppTest`: in a 2-turn conversation, turn 2 ("Which tutorial file did that answer come from?") was answered from thread memory with no tool call.
@@ -461,5 +442,5 @@ Active incident: Elevated API errors (status: investigating, impact: minor)
 ## Notes
 
 - **Model choice:** the free tier allows about 20 requests/day for `gemini-3.5-flash`, and one full sample run uses about 15. The default is therefore `gemini-3.5-flash-lite`, which has a larger free quota. Set `GEMINI_MODEL=gemini-3.5-flash` (or any newer Flash model) in `.env` to switch.
-- **HTTPS on Windows:** `agent.py` calls `truststore.inject_into_ssl()` so Python uses the Windows certificate store. Without it, `draw_mermaid_png()` (mermaid.ink) failed with `CERTIFICATE_VERIFY_FAILED` on a machine whose antivirus inspects HTTPS traffic. If the PNG still can't be rendered, `agent.py` saves `docs/agent_graph.mmd` instead.
+- **HTTPS on Windows:** notebook section 1, *Setup*, calls `truststore.inject_into_ssl()` so Python uses the Windows certificate store. Without it, `draw_mermaid_png()` (mermaid.ink) failed with `CERTIFICATE_VERIFY_FAILED` on a machine whose antivirus inspects HTTPS traffic. If the PNG still can't be rendered, section 7 saves `docs/agent_graph.mmd` instead.
 - The API key is only read from `.env` (gitignored); it is never hardcoded.

@@ -1,17 +1,26 @@
 import json
 import os
 import uuid
+from pathlib import Path
 
 import streamlit as st
 
-from agent import DEFAULT_MODEL, ask, build_agent
+ROOT = Path(__file__).parent
+NOTEBOOK = ROOT / "agent.ipynb"
+os.chdir(ROOT)
 
 st.set_page_config(page_title="Discord Activities Assistant", page_icon="🎮")
 
 
 @st.cache_resource
-def get_agent():
-    return build_agent()
+def load_notebook_agent() -> dict:
+    notebook = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    namespace = {}
+    for cell in notebook["cells"]:
+        if cell["cell_type"] == "code" and "app" in cell["metadata"].get("tags", []):
+            exec("".join(cell["source"]), namespace)
+    namespace["agent_graph"] = namespace["build_agent"]()
+    return namespace
 
 
 def new_conversation():
@@ -33,15 +42,17 @@ def show_tool_calls(tool_calls: list[dict]):
                 st.markdown(f"{i}. `{chunk['source']}` | {chunk['header_path']} | score **{chunk['score']:.3f}**")
 
 
+nb = load_notebook_agent()
+
 if "thread_id" not in st.session_state:
     new_conversation()
 
 with st.sidebar:
     st.header("Session")
-    st.write(f"Model: `{os.getenv('GEMINI_MODEL', DEFAULT_MODEL)}`")
+    st.write(f"Model: `{nb['GEMINI_MODEL']}`")
     st.write(f"Thread: `{st.session_state.thread_id[:8]}`")
     st.button("New conversation", on_click=new_conversation)
-    st.caption("Tools: search_discord_docs, get_time, check_discord_status")
+    st.caption("Tools: " + ", ".join(t.name for t in nb["TOOLS"]))
 
 st.title("🎮 Discord Activities Assistant")
 st.caption("Answers from the official Discord Activities guides and developer tutorials.")
@@ -59,7 +70,7 @@ if question := st.chat_input("Ask about Discord Activities, tutorials, the date,
     with st.chat_message("assistant"):
         try:
             with st.spinner("Thinking..."):
-                turn = ask(get_agent(), question, st.session_state.thread_id)
+                turn = nb["ask"](nb["agent_graph"], question, st.session_state.thread_id)
         except Exception as error:
             st.error(f"The model call failed: {error}")
             st.stop()

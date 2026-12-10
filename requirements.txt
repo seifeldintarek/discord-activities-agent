@@ -9,3 +9,4 @@ tzdata>=2024.1
 requests>=2.31
 streamlit>=1.40
 truststore>=0.10
+ipykernel>=6.29

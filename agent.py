@@ -7,8 +7,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+import requests
 from dotenv import load_dotenv
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_google_genai.chat_models import GoogleAPIError
@@ -23,6 +24,7 @@ load_dotenv()
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_TIMEZONE = "Africa/Cairo"
+STATUS_URL = "https://discordstatus.com/api/v2/summary.json"
 DOCS_DIR = Path(__file__).parent / "docs"
 
 SYSTEM_PROMPT = """You are a Discord developer assistant. You help developers build Discord Activities \
@@ -31,6 +33,7 @@ and follow the official Discord developer tutorials.
 Tools:
 - search_discord_docs: searches the indexed Discord docs (the Activities guides and the developer Tutorials only).
 - get_time: returns the current date and time for an IANA timezone.
+- check_discord_status: returns Discord's live service status (outages, degraded components, incidents).
 
 Rules:
 1. For ANY question about Discord, call search_discord_docs before answering, even if you think you know the answer. \
@@ -46,6 +49,8 @@ otherwise call get_time with no arguments so the default (Africa/Cairo) is used.
 5. In follow-up turns, use the conversation history to resolve references like "that tutorial", and make every \
 search query self-contained by including the topic from earlier turns (e.g. "linked roles tutorial .env variables").
 6. When a question needs both docs and the date, call both tools.
+7. If the user asks whether Discord is down, slow or having an outage right now, call check_discord_status \
+and report its result; this live check does not need search_discord_docs.
 """
 
 
@@ -76,7 +81,32 @@ def get_time(timezone: str = DEFAULT_TIMEZONE) -> str:
     return f"{note}Current date and time in {zone.key}: {now.strftime('%A, %Y-%m-%d %H:%M:%S %Z (UTC%z)')}"
 
 
-TOOLS = [search_discord_docs, get_time]
+@tool
+def check_discord_status() -> str:
+    """Check Discord's live service status from discordstatus.com: the overall status,
+    any components that are not operational, active incidents and scheduled maintenance.
+    Use this when the user asks if Discord (or the API, Gateway, voice...) is down or having issues."""
+    try:
+        response = requests.get(STATUS_URL, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+    except requests.RequestException as error:
+        return f"Could not reach the Discord status API: {error}"
+
+    lines = [f"Overall status: {data['status']['description']} (indicator: {data['status']['indicator']})"]
+    degraded = [c for c in data["components"] if c["status"] != "operational"]
+    if degraded:
+        lines.append("Components with issues: " + ", ".join(f"{c['name']} ({c['status'].replace('_', ' ')})" for c in degraded))
+    else:
+        lines.append(f"All {len(data['components'])} components are operational.")
+    for incident in data["incidents"]:
+        lines.append(f"Active incident: {incident['name']} (status: {incident['status']}, impact: {incident['impact']})")
+    for maintenance in data["scheduled_maintenances"]:
+        lines.append(f"Scheduled maintenance: {maintenance['name']} ({maintenance['status']})")
+    return "\n".join(lines)
+
+
+TOOLS = [search_discord_docs, get_time, check_discord_status]
 
 
 def build_agent(tools=None, checkpointer=None):
@@ -104,6 +134,39 @@ def message_text(message) -> str:
     return "".join(part.get("text", "") if isinstance(part, dict) else str(part) for part in content)
 
 
+def collect_tool_calls(messages) -> list[dict]:
+    calls, outputs = [], {}
+    for message in messages:
+        if isinstance(message, AIMessage):
+            calls.extend(message.tool_calls)
+        elif isinstance(message, ToolMessage):
+            outputs[message.tool_call_id] = message
+
+    records = []
+    for call in calls:
+        output = outputs.get(call["id"])
+        record = {"name": call["name"], "args": call["args"]}
+        if output is not None and isinstance(output.artifact, list):
+            record["retrieved_chunks"] = [
+                {"source": h["source"], "header_path": h["header_path"], "score": h["score"], "preview": h["text"][:300]}
+                for h in output.artifact
+            ]
+        elif output is not None:
+            record["output"] = output.content
+        records.append(record)
+    return records
+
+
+def ask(app, question: str, thread_id: str) -> dict:
+    config = {"configurable": {"thread_id": thread_id}}
+    before = len(app.get_state(config).values.get("messages", []))
+    result = app.invoke({"messages": [HumanMessage(question)]}, config)
+    return {
+        "tool_calls": collect_tool_calls(result["messages"][before:]),
+        "final_answer": message_text(result["messages"][-1]),
+    }
+
+
 def save_graph_image(app) -> Path:
     DOCS_DIR.mkdir(exist_ok=True)
     graph = app.get_graph()
@@ -120,11 +183,12 @@ def save_graph_image(app) -> Path:
 def main():
     app = build_agent()
     print(f"Graph saved to {save_graph_image(app)}")
-    config = {"configurable": {"thread_id": "cli"}}
     print("Ask about Discord Activities or tutorials (empty line to quit).")
     while question := input("\nYou: ").strip():
-        result = app.invoke({"messages": [HumanMessage(question)]}, config)
-        print(f"\nAgent: {message_text(result['messages'][-1])}")
+        turn = ask(app, question, thread_id="cli")
+        for call in turn["tool_calls"]:
+            print(f"  [tool] {call['name']}({call['args']})")
+        print(f"\nAgent: {turn['final_answer']}")
 
 
 if __name__ == "__main__":

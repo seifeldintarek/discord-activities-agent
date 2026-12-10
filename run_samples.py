@@ -4,9 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
-
-from agent import DEFAULT_MODEL, DEFAULT_TIMEZONE, build_agent, message_text, save_graph_image
+from agent import DEFAULT_MODEL, DEFAULT_TIMEZONE, ask, build_agent, save_graph_image
 
 TRACES_DIR = Path(__file__).parent / "traces"
 
@@ -36,36 +34,15 @@ SAMPLES = [
         "id": "Q5", "type": "No tool", "thread": "q5-greeting",
         "question": "Hi, what can you help me with?",
     },
+    {
+        "id": "Q6", "type": "Bonus: live status tool", "thread": "q6-status",
+        "question": "Is Discord having any outages right now?",
+    },
 ]
 
 
 def run_turn(app, sample: dict) -> dict:
-    config = {"configurable": {"thread_id": sample["thread"]}}
-    before = len(app.get_state(config).values.get("messages", []))
-    result = app.invoke({"messages": [HumanMessage(sample["question"])]}, config)
-    new_messages = result["messages"][before:]
-
-    calls, outputs = [], {}
-    for message in new_messages:
-        if isinstance(message, AIMessage):
-            calls.extend(message.tool_calls)
-        elif isinstance(message, ToolMessage):
-            outputs[message.tool_call_id] = message
-
-    tool_calls = []
-    for call in calls:
-        output = outputs.get(call["id"])
-        record = {"name": call["name"], "args": call["args"]}
-        if output is not None and isinstance(output.artifact, list):
-            record["retrieved_chunks"] = [
-                {"source": h["source"], "header_path": h["header_path"], "score": h["score"], "preview": h["text"][:300]}
-                for h in output.artifact
-            ]
-        elif output is not None:
-            record["output"] = output.content
-        tool_calls.append(record)
-
-    return {**sample, "tool_calls": tool_calls, "final_answer": message_text(result["messages"][-1])}
+    return {**sample, **ask(app, sample["question"], sample["thread"])}
 
 
 def check(traces: list[dict]) -> list[str]:
@@ -88,6 +65,9 @@ def check(traces: list[dict]) -> list[str]:
         ("Q4b has a code block with today's date in a comment",
          "```" in q4b and any(line.lstrip().startswith("#") and any(d in line for d in date_formats) for line in q4b.splitlines())),
         ("Q5 calls no tool", names["Q5"] == []),
+        ("Q6 calls only check_discord_status", names["Q6"] == ["check_discord_status"]),
+        ("No core question calls check_discord_status",
+         all("check_discord_status" not in names[key] for key in ("Q1", "Q2", "Q3", "Q4a", "Q4b", "Q5"))),
     ]
     return [f"{'PASS' if ok else 'FAIL'}  {label}" for label, ok in results]
 

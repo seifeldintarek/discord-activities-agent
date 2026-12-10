@@ -144,39 +144,39 @@ Top-5 chunks returned by Chroma for every `search_discord_docs` call in the fina
 
 ### Q1: "My embedded web app inside Discord gets blocked by the browser's Content Security Policy whenever it tries to fetch data from my external backend API. Why is this happening and how do I fix it?"
 
-Search 1: `"Content Security Policy CSP fetch external backend API embedded web app"`
+Search 1: `"Content Security Policy CSP fetch external backend API"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `activities/building-an-activity.mdx` | Step 5: Authorizing & authenticating users > Calling external resources from your activity | 0.719 |
-| 2 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.716 |
-| 3 | `activities/development-guides/networking.mdx` | Using External Resources | 0.698 |
-| 4 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.667 |
-| 5 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.666 |
+| 1 | `activities/building-an-activity.mdx` | Step 5: Authorizing & authenticating users > Calling external resources from your activity | 0.736 |
+| 2 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.722 |
+| 3 | `activities/development-guides/networking.mdx` | Using External Resources | 0.710 |
+| 4 | `activities/development-guides/multiplayer-experience.mdx` | Preventing unwanted activity sessions > Validating Proxy Request Headers | 0.672 |
+| 5 | `tutorials/hosting-on-cloudflare-workers.mdx` | Code deep dive | 0.665 |
 
-Search 2: `"Construct a Full URL networking URL mappings"`
+Search 2: `"URL Mapping networking construct a full url"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `activities/development-guides/networking.mdx` | Construct A Full URL | 0.802 |
+| 1 | `activities/development-guides/networking.mdx` | Construct A Full URL | 0.813 |
 | 2 | `activities/development-guides.mdx` | Networking | 0.748 |
-| 3 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.725 |
-| 4 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.724 |
-| 5 | `activities/building-an-activity.mdx` | Step 4: Running your app in Discord > Set up your Activity URL Mapping | 0.700 |
+| 3 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.726 |
+| 4 | `activities/development-guides/local-development.mdx` | Run Your Application Locally > URL Mapping | 0.726 |
+| 5 | `activities/building-an-activity.mdx` | Step 4: Running your app in Discord > Set up your Activity URL Mapping | 0.696 |
 
 > Key context (`networking.mdx`, Using External Resources): *"Activities in Discord are "sandboxed" via a Discord proxy. This is done to hide the users' IP addresses as well as block URLs from known malicious endpoints. To achieve this, the Discord Developer Portal has a section for configuring URL Mappings..."*
 
 ### Q2: "What is the Gateway Close Event code for Invalid Shard, and can you reconnect?"
 
-Search: `"Gateway Close Event code Invalid Shard reconnect"`
+Search: `"Invalid Shard Gateway Close Event reconnect"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.824 |
-| 2 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.744 |
-| 3 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.741 |
-| 4 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.727 |
-| 5 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.702 |
+| 1 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.788 |
+| 2 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.690 |
+| 3 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.687 |
+| 4 | `topics/opcodes-and-status-codes.mdx` | Gateway | 0.664 |
+| 5 | `activities/how-activities-work.mdx` | Activity Lifecycle | 0.655 |
 
 > The answer lives in `developers/topics/opcodes-and-status-codes.mdx`, which is **outside** the assignment's
 > Activities/Tutorials scope. That single file was added to the index for this question; see
@@ -202,25 +202,25 @@ Search: `"Linked Roles"`
 
 Turn 2: "Give me the .env variables needed for that tutorial, with a comment header containing today's date.". The agent resolved "that tutorial" from the thread history.
 
-Search 1: `"Configuring App Metadata for Linked Roles env variables"`
+Search 1: `"configuring app metadata for linked roles .env variables"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.828 |
-| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app | 0.814 |
-| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Remix the project | 0.810 |
-| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Registering your metadata schema | 0.810 |
-| 5 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Trying it out > Creating the linked role | 0.809 |
+| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.825 |
+| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Remix the project | 0.815 |
+| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app | 0.812 |
+| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Registering your metadata schema | 0.811 |
+| 5 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Trying it out > Creating the linked role | 0.807 |
 
-Search 2: `".env DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET linked-roles-sample"`
+Search 2: `"linked-roles-sample .env file configuration variables"`
 
 | # | Source | Section | Score |
 |---|---|---|---|
-| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.820 |
-| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.807 |
-| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.773 |
-| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.769 |
-| 5 | `activities/building-an-activity.mdx` | Step 2: Creating an app > Fetch Your OAuth2 Credentials | 0.756 |
+| 1 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Remix the project | 0.745 |
+| 2 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Introduction | 0.728 |
+| 3 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app | 0.717 |
+| 4 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.716 |
+| 5 | `tutorials/configuring-app-metadata-for-linked-roles.mdx` | Running your app > Configure your app | 0.709 |
 
 > Key context (Configure your app): *"Copy the randomly generated UUID, and paste it into your `.env` as `COOKIE_SECRET`. Your `.env` should look something like this:"* followed by the intact code block with `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_TOKEN`, `DISCORD_REDIRECT_URI`, `COOKIE_SECRET`. Keeping code blocks whole during chunking is what makes this answer possible.
 
@@ -276,40 +276,35 @@ PASS  No core question calls check_discord_status
 
 | Q | Type | Thread | Tool calls (name + exact arguments) |
 |---|---|---|---|
-| Q1 | Docs only | `q1-csp` | `search_discord_docs({"query": "Content Security Policy CSP fetch external backend API embedded web app"})`<br>`search_discord_docs({"query": "Construct a Full URL networking URL mappings"})` |
-| Q2 | Docs only | `q2-invalid-shard` | `search_discord_docs({"query": "Gateway Close Event code Invalid Shard reconnect"})` |
-| Q3 | Time only | `q3-date` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:04:59 EET (UTC+0200)` |
+| Q1 | Docs only | `q1-csp` | `search_discord_docs({"query": "Content Security Policy CSP fetch external backend API"})`<br>`search_discord_docs({"query": "URL Mapping networking construct a full url"})` |
+| Q2 | Docs only | `q2-invalid-shard` | `search_discord_docs({"query": "Invalid Shard Gateway Close Event reconnect"})` |
+| Q3 | Time only | `q3-date` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:11:55 EET (UTC+0200)` |
 | Q4a | Both tools (turn 1) | `q4-linked-roles` | `search_discord_docs({"query": "Linked Roles"})` |
-| Q4b | Both tools (turn 2) | `q4-linked-roles` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:06:06 EET (UTC+0200)`<br>`search_discord_docs({"query": "Configuring App Metadata for Linked Roles env variables"})`<br>`search_discord_docs({"query": ".env DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET linked-roles-sample"})` |
+| Q4b | Both tools (turn 2) | `q4-linked-roles` | `get_time({})` → `Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:12:07 EET (UTC+0200)`<br>`search_discord_docs({"query": "configuring app metadata for linked roles .env variables"})`<br>`search_discord_docs({"query": "linked-roles-sample .env file configuration variables"})` |
 | Q5 | No tool | `q5-greeting` | _none_ |
 | Q6 | Bonus: live status tool | `q6-status` | `check_discord_status({})` → `Overall status: All Systems Operational (indicator: none)` |
 
 <details>
 <summary><b>Q1 final answer (CSP)</b></summary>
 
-Activities in Discord are sandboxed via a Discord proxy to hide user and application IP addresses and to block malicious endpoints (source: developers/activities/development-guides/networking.mdx, developers/activities/development-guides/local-development.mdx). Because of this sandbox, your web app is restricted by a Content Security Policy (CSP), and direct requests to external URLs will fail (source: developers/activities/development-guides/local-development.mdx, developers/activities/development-guides/networking.mdx).
+Activities in Discord are sandboxed via a Discord proxy (which hides user and application IP addresses and blocks requests to malicious endpoints). Because of this sandboxing, direct network requests to external URLs will fail with a Content Security Policy (`blocked:csp`) error. 
 
-### How to Fix It
+To fix this and allow your activity to reach your external backend API, you can use **URL Mappings** configured in the Discord Developer Portal:
 
-To allow your embedded app to communicate with your external backend API, you need to configure **URL Mappings** in the Discord Developer Portal:
+1. Go to your application's settings in the **Discord Developer Portal** and open the **URL Mappings** page under **Activities**.
+2. Create a new URL mapping where you define a **PREFIX** (such as `/api`) and set the **TARGET** to your external backend's domain (omitting the protocol, e.g., `your-backend-api.com`). 
+3. Once configured, you can make network requests from inside your activity to that relative prefix path (e.g., `/api/endpoint`), and Discord's proxy will safely forward them to your external backend.
 
-1. Go to your application's settings in the [Discord Developer Portal](https://discord.com/developers/applications) and navigate to the **URL Mappings** section under **Activities** (source: developers/activities/development-guides/local-development.mdx).
-2. Configure a mapping by setting a **Prefix** (such as `/api`) and a **Target** (the external domain of your backend API, **omitting the protocol** like `https://`) (source: developers/activities/development-guides/local-development.mdx). 
-   * *Example:* If you want to reach `https://some-api.com`, set the `PREFIX` to `/api` and the `TARGET` to `some-api.com` (source: developers/activities/development-guides/local-development.mdx).
-3. Inside your application, make your network requests to the relative prefix path (e.g., `/api/v1/data`) rather than the absolute external URL. The request will then be forwarded securely through Discord's proxy to your backend API (source: developers/activities/development-guides/local-development.mdx).
+*(Note: If the request is being triggered by a third-party npm module or library that references hardcoded external URLs, you can also use the Embedded App SDK's `patchUrlMappings` API or `patch-package` to route those requests properly.)*
 
-*(Note: If a third-party NPM module or library is trying to fetch a hardcoded non-sandboxed URL and causing a `blocked:csp` error, you can fork the library, use a post-install patch utility like `patch-package`, or use the Embedded App SDK's `patchUrlMappings` API) (source: developers/activities/development-guides/networking.mdx).*
+(sources: `developers/activities/development-guides/local-development.mdx`, `developers/activities/development-guides/networking.mdx`)
 
 </details>
 
 <details open>
 <summary><b>Q2 final answer (Invalid Shard: not covered by the index)</b></summary>
 
-The Gateway Close Event code for **Invalid shard** is **4010**. 
-
-According to the documentation, you **cannot** reconnect (the Reconnect value is `false`) because you sent an invalid shard when identifying.
-
-(source: developers/topics/opcodes-and-status-codes.mdx)
+The Gateway Close Event code for an invalid shard is **4010**, and the reconnect value is **false** (you should not attempt to reconnect automatically with that shard configuration) (source: developers/topics/opcodes-and-status-codes.mdx).
 
 </details>
 
@@ -323,20 +318,21 @@ Today's date is Thursday, December 10, 2026.
 <details open>
 <summary><b>Q4 turn 1 final answer (Linked Roles)</b></summary>
 
-Linked roles are a type of role in Discord that require a user to connect to 3rd-party services and meet specific defined criteria (such as simply connecting to the service, having a verified account, having certain stats, or having a minimum number of followers) (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx). 
+Linked roles are a type of role in Discord that require a user to connect to 3rd-party services and meet defined criteria (such as simply connecting to the service, having a verified account, having certain stats, or having a minimum number of followers). 
 
-To make this work:
-* Apps can define their own role connection metadata, allowing server admins to configure linked roles in servers where the app is installed (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).
-* Apps must set up an OAuth2 flow (including the `role_connections.write` scope) to let users authenticate and grant the required permissions (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).
+Apps can define their own role connection metadata, which server administrators can use to configure linked roles in servers where the app is installed. To support this, apps must set up an OAuth2 flow (including the `role_connections.write` scope) to allow users to authenticate, grant the required scope, and update their role connection information.
+
+(source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)
 
 </details>
 
 <details open>
 <summary><b>Q4 turn 2 final answer (both tools)</b></summary>
 
+The indexed documentation for the Configuring App Metadata for Linked Roles tutorial lists the following `.env` variables and structure:
+
 ```env
 # Date: 2026-12-10
-
 DISCORD_CLIENT_ID: <your OAuth2 client Id>
 DISCORD_CLIENT_SECRET: <your OAuth2 client secret>
 DISCORD_TOKEN: <your bot token>
@@ -351,14 +347,14 @@ COOKIE_SECRET: <random generated UUID>
 <details open>
 <summary><b>Q5 final answer (no tool)</b></summary>
 
-Hello! I can help you build Discord Activities and follow the official Discord developer tutorials. Whether you have questions about the Activities guides, developer tutorials, or the Gateway, Voice, HTTP, JSON, and RPC opcodes and status codes reference, feel free to ask!
+Hello! I can help you build Discord Activities and follow official Discord developer tutorials. Feel free to ask questions about building, configuring, or developing for Discord!
 
 </details>
 
 <details open>
 <summary><b>Q6 final answer (bonus: live status)</b></summary>
 
-Discord is currently operating normally with all systems operational and no active incidents or outages reported.
+Discord's live service status is currently **All Systems Operational**. All components are functioning normally with no active incidents or outages reported.
 
 </details>
 
@@ -420,9 +416,14 @@ streamlit run app.py
 ```
 
 - Uses the **same agent** as the notebook. Streamlit can't run a notebook, so `app.py` reads `agent.ipynb` and executes only the code cells tagged `app` (sections 1, 5, 6 and 7: setup, retrieval, tools, agent). It does this once, with `@st.cache_resource`, so no agent code is duplicated outside the notebook.
+- The tagged cells only **define** things (config, retrieval functions, tools, the graph builder). They never rebuild the index, run the samples or run the checks. This was verified by loading them while hashing `chroma_db/`, `traces/` and `docs/`: there were no LLM calls and no file changes, apart from Chroma's own lock-table row written when the client opens. `.env` is loaded with an explicit path (`ROOT / ".env"`), because `load_dotenv()`'s automatic file search fails inside `exec`.
 - Each browser session gets its own `thread_id` (`uuid4`, kept in `st.session_state`), so follow-up questions work. The sidebar has a **New conversation** button that starts a fresh thread.
 - Under every answer, a **"Tool calls"** expander shows each tool name, its exact JSON arguments, the tool output (time or status), and for searches the retrieved sources, sections and scores.
 - Tested headlessly with `streamlit.testing.v1.AppTest`: in a 2-turn conversation, turn 2 ("Which tutorial file did that answer come from?") was answered from thread memory with no tool call.
+- Tested live with `streamlit run app.py`, driven in headless Chromium:
+  - "How do I set up URL mappings for my Discord Activity?" → `search_discord_docs` (top hit 0.836) → step-by-step answer with 3 cited sources.
+  - "what's today's date?" → `get_time({})` → "Thursday, December 10, 2026".
+  - No errors on the page.
 
 ### Bonus 3: `check_discord_status()` tool
 

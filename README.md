@@ -1,3 +1,6 @@
+Seifeldin Tarek
+221006919
+
 # Discord Activities RAG Agent (LangGraph + Gemini)
 
 A LangGraph agent that helps developers build **Discord Activities** and follow the official **Discord developer tutorials**.
@@ -18,33 +21,21 @@ Bonuses: a Streamlit chat UI and a live Discord status tool.
 ## Setup (Windows, Python 3.11+)
 
 ```powershell
-# 1. Clone the docs next to the code (NOT included in this repo)
 git clone --depth 1 https://github.com/discord/discord-api-docs.git
-
-# 2. Create and activate a virtual environment
 py -3.11 -m venv .venv
 .venv\Scripts\activate
-
-# 3. Install dependencies
 pip install -r requirements.txt
-
-# 4. Configure the API key
 copy .env.example .env
-# then edit .env and set GOOGLE_API_KEY (optionally GEMINI_MODEL)
-
 ```
 
-Then **open `agent.ipynb` in VS Code, select the `.venv` kernel (top right: "Select Kernel" → Python Environments → `.venv`), and click Run All.**
+Set `GOOGLE_API_KEY` (and optionally `GEMINI_MODEL`) in `.env`. Then **open `agent.ipynb` in VS Code, select the `.venv` kernel (top right: "Select Kernel" → Python Environments → `.venv`), and click Run All.**
 It builds `./chroma_db`, saves `docs/agent_graph.png`, runs every sample question, writes `traces/traces.json` and `traces/traces.md`, and shows the 11 checks.
 A full run makes about 15 Gemini calls.
 
-Optional:
+Optional: run the notebook from the terminal instead, and start the chat UI once `./chroma_db` exists:
 
 ```powershell
-# run the notebook headlessly instead (needs: pip install nbconvert)
 jupyter nbconvert --to notebook --execute --inplace agent.ipynb
-
-# bonus 2: chat UI (after the notebook has built ./chroma_db)
 streamlit run app.py
 ```
 
@@ -52,9 +43,9 @@ The folder layout must be:
 
 ```
 project/
-├── discord-api-docs/      <- cloned docs (gitignored)
-├── agent.ipynb            <- the whole project, sections 1-9 (committed with outputs)
-├── app.py                 <- Streamlit chat UI (bonus 2); runs the notebook's `app`-tagged cells
+├── discord-api-docs/
+├── agent.ipynb
+├── app.py
 ├── docs/agent_graph.png
 └── traces/traces.md, traces.json, invalid_shard_before.*, invalid_shard_after.*
 ```

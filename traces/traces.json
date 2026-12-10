@@ -23,81 +23,81 @@
         {
           "name": "search_discord_docs",
           "args": {
-            "query": "Content Security Policy CSP fetch external backend API"
+            "query": "Content Security Policy CSP fetch external backend API embedded web app Activities"
           },
           "retrieved_chunks": [
             {
               "source": "developers/activities/building-an-activity.mdx",
               "header_path": "Step 5: Authorizing & authenticating users > Calling external resources from your activity",
-              "score": 0.736,
+              "score": 0.7389,
               "preview": "Building Your First Activity in Discord\nSection: Step 5: Authorizing & authenticating users > Calling external resources from your activity\n\nBefore we call your backend activity server, we need to be aware of the Discord proxy and understand how to avoid any Content Security Policy (CSP) issues.\n\nLe"
             },
             {
               "source": "developers/activities/development-guides/local-development.mdx",
               "header_path": "Run Your Application Locally > URL Mapping",
-              "score": 0.7221,
+              "score": 0.7101,
               "preview": "Local Development\nSection: Run Your Application Locally > URL Mapping\n\n| ✅ DO | ❌ DON'T |\n|---|---|\n| Requests mapped correctly | Requests to /foo/bar will incorrectly be sent to `foo.com` |\n| [image: url-mapping-do.png] | [image: url-mapping-dont.png] |\n\n#### Exceptions\n\nThe aforementioned \"sandbox"
             },
             {
               "source": "developers/activities/development-guides/networking.mdx",
               "header_path": "Using External Resources",
-              "score": 0.7098,
+              "score": 0.7022,
               "preview": "Networking\nSection: Using External Resources\n\nActivities in Discord are \"sandboxed\" via a Discord proxy. This is done to hide the users' IP addresses as well as block URLs from known malicious endpoints. To achieve this, the Discord Developer Portal has a section for [configuring URL Mappings](https"
             },
             {
-              "source": "developers/activities/development-guides/multiplayer-experience.mdx",
-              "header_path": "Preventing unwanted activity sessions > Validating Proxy Request Headers",
-              "score": 0.6724,
-              "preview": "Multiplayer Experience\nSection: Preventing unwanted activity sessions > Validating Proxy Request Headers\n\n**Python**\n\n```py\nimport json\nimport base64\nimport time\nfrom nacl.signing import VerifyKey\nfrom nacl.exceptions import BadSignatureError\n\n# Your public key can be found on your application in th"
+              "source": "developers/activities/how-activities-work.mdx",
+              "header_path": "Introduction",
+              "score": 0.6904,
+              "preview": "How Activities Work\nSection: Introduction\n\nActivities are web applications that run in an iframe within Discord on desktop, mobile and web. In order to achieve this, we use the [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) protocol to enable secure communicatio"
             },
             {
-              "source": "developers/tutorials/hosting-on-cloudflare-workers.mdx",
-              "header_path": "Code deep dive",
-              "score": 0.6655,
-              "preview": "Hosting a Reddit API Discord app on Cloudflare Workers\nSection: Code deep dive\n\n```js\nexport default {\n  /**\n   * Every request to a worker will start in the `fetch` method.\n   * Verify the signature with the request, and dispatch to the router.\n   * @param {*} request A Fetch Request object\n   * @p"
+              "source": "developers/activities/building-an-activity.mdx",
+              "header_path": "Step 3: Setting Up the Embedded App SDK > Import the SDK in your Project",
+              "score": 0.6722,
+              "preview": "Building Your First Activity in Discord\nSection: Step 3: Setting Up the Embedded App SDK > Import the SDK in your Project\n\n**Warning:**\n**Time to leave your browser behind**\n\nOnce you add the SDK to your app, you will *not* be able to view your app inside your web browser. In the next step, we will "
             }
           ]
         },
         {
           "name": "search_discord_docs",
           "args": {
-            "query": "URL Mapping networking construct a full url"
+            "query": "Construct a Full URL networking URL Mappings Activities"
           },
           "retrieved_chunks": [
             {
-              "source": "developers/activities/development-guides/networking.mdx",
-              "header_path": "Construct A Full URL",
-              "score": 0.8126,
-              "preview": "Networking\nSection: Construct A Full URL\n\nThere are scenarios where instead of using a relative url (`/path/to/my/thing`) you may want or need to reference the full url when making a network request. The URL is a combination of the following\n\n1. The protocol you wish to use\n2. Your application's cli"
-            },
-            {
               "source": "developers/activities/development-guides.mdx",
               "header_path": "Networking",
-              "score": 0.7477,
+              "score": 0.8035,
               "preview": "Activity Development Guides Index\nSection: Networking\n\n**Activity Proxy Considerations** (https://discord.com/developers/docs/activities/development-guides/networking#activity-proxy-considerations)\n\nWorking with our Activity Proxy\n\n**Construct a Full URL** (https://discord.com/developers/docs/activi"
             },
             {
-              "source": "developers/activities/development-guides/local-development.mdx",
-              "header_path": "Run Your Application Locally > URL Mapping",
-              "score": 0.7262,
-              "preview": "Local Development\nSection: Run Your Application Locally > URL Mapping\n\nActivities in Discord are \"sandboxed\" via a Discord proxy. This is done to hide the users' IP addresses, your application's IP addresses, and to block URLs from known malicious endpoints. As an application owner, you can configur"
-            },
-            {
-              "source": "developers/activities/development-guides/local-development.mdx",
-              "header_path": "Run Your Application Locally > URL Mapping",
-              "score": 0.726,
-              "preview": "Local Development\nSection: Run Your Application Locally > URL Mapping\n\n#### Prefix/Target formatting rules\n\n- URL mappings can utilize any url protocol, (https, wss, ftp, etc...), which is why the URL target should not include a protocol. For example, for a URL target, do not put `https://your-url.c"
+              "source": "developers/activities/development-guides/networking.mdx",
+              "header_path": "Construct A Full URL",
+              "score": 0.7826,
+              "preview": "Networking\nSection: Construct A Full URL\n\nThere are scenarios where instead of using a relative url (`/path/to/my/thing`) you may want or need to reference the full url when making a network request. The URL is a combination of the following\n\n1. The protocol you wish to use\n2. Your application's cli"
             },
             {
               "source": "developers/activities/building-an-activity.mdx",
               "header_path": "Step 4: Running your app in Discord > Set up your Activity URL Mapping",
-              "score": 0.6962,
+              "score": 0.7636,
               "preview": "Building Your First Activity in Discord\nSection: Step 4: Running your app in Discord > Set up your Activity URL Mapping\n\nBecause Activities are in a sandbox environment and go through the Discord proxy, you'll need to add a public URL mapping to serve your application and make external requests in y"
+            },
+            {
+              "source": "developers/activities/development-guides/local-development.mdx",
+              "header_path": "Run Your Application Locally > URL Mapping",
+              "score": 0.7616,
+              "preview": "Local Development\nSection: Run Your Application Locally > URL Mapping\n\nActivities in Discord are \"sandboxed\" via a Discord proxy. This is done to hide the users' IP addresses, your application's IP addresses, and to block URLs from known malicious endpoints. As an application owner, you can configur"
+            },
+            {
+              "source": "developers/activities/overview.mdx",
+              "header_path": "Introduction",
+              "score": 0.7143,
+              "preview": "Activities Overview\nSection: Introduction\n\n[image: Building Discord Activities]\n\nActivities are web apps hosted in an iframe that use the [Embedded App SDK](https://discord.com/developers/docs/activities/overview#embedded-app-sdk) to communicate with Discord clients. For an introduction to what Acti"
             }
           ]
         }
       ],
-      "final_answer": "Activities in Discord are sandboxed via a Discord proxy (which hides user and application IP addresses and blocks requests to malicious endpoints). Because of this sandboxing, direct network requests to external URLs will fail with a Content Security Policy (`blocked:csp`) error. \n\nTo fix this and allow your activity to reach your external backend API, you can use **URL Mappings** configured in the Discord Developer Portal:\n\n1. Go to your application's settings in the **Discord Developer Portal** and open the **URL Mappings** page under **Activities**.\n2. Create a new URL mapping where you define a **PREFIX** (such as `/api`) and set the **TARGET** to your external backend's domain (omitting the protocol, e.g., `your-backend-api.com`). \n3. Once configured, you can make network requests from inside your activity to that relative prefix path (e.g., `/api/endpoint`), and Discord's proxy will safely forward them to your external backend.\n\n*(Note: If the request is being triggered by a third-party npm module or library that references hardcoded external URLs, you can also use the Embedded App SDK's `patchUrlMappings` API or `patch-package` to route those requests properly.)*\n\n(sources: `developers/activities/development-guides/local-development.mdx`, `developers/activities/development-guides/networking.mdx`)"
+      "final_answer": "Activities in Discord are sandboxed via a Discord proxy to hide user and application IP addresses and block requests to malicious endpoints. Because of this sandbox, your web app is restricted by a Content Security Policy (CSP), and direct requests to external URLs will fail with a `blocked:csp` error (source: developers/activities/development-guides/local-development.mdx, developers/activities/development-guides/networking.mdx).\n\n### How to Fix It\n\nYou can resolve this and route requests properly using the following approaches depending on your setup:\n\n1. **Configure URL Mappings in the Developer Portal:**\n   To enable reaching an external API endpoint (such as `https://some-api.com`) from inside your application, go to your application's settings in the Discord Developer Portal under **Activities -> URL Mappings**. You can configure a prefix mapping (for example, setting the `PREFIX` to `/api` and the `TARGET` to `some-api.com`). Requests made to `/api` from inside your application will then be safely forwarded via Discord's proxy to your external backend API (source: developers/activities/development-guides/local-development.mdx).\n\n2. **Handle Third-Party Libraries or NPM Modules:**\n   If a third-party NPM module or external library attempts to make an HTTP request directly to a non-sandboxed external URL, it will hit the CSP block. To bypass this, you can:\n   - Fork the library to use mapped URLs (source: developers/activities/development-guides/networking.mdx).\n   - Use a post-install utility like `patch-package` (source: developers/activities/development-guides/networking.mdx).\n   - Use the Embedded App SDK's `patchUrlMappings` API for a smooth transition between development and production environments (source: developers/activities/development-guides/networking.mdx).\n\n*(Note: Certain Discord-related endpoints such as `https://discord.com/api/` or `https://cdn.discordapp.com/` are built-in exceptions to this CSP sandbox and do not require custom URL mappings) (source: developers/activities/development-guides/local-development.mdx).*"
     },
     {
       "id": "Q2",
@@ -108,43 +108,43 @@
         {
           "name": "search_discord_docs",
           "args": {
-            "query": "Invalid Shard Gateway Close Event reconnect"
+            "query": "Invalid Shard Gateway Close Event code reconnect"
           },
           "retrieved_chunks": [
             {
               "source": "developers/topics/opcodes-and-status-codes.mdx",
               "header_path": "Gateway",
-              "score": 0.7876,
+              "score": 0.8158,
               "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4007 | Invalid `seq` | The sequence sent when [resuming](https://discord.com/developers/docs/events/gateway-events#resume) the session was invalid. Reconne"
             },
             {
               "source": "developers/topics/opcodes-and-status-codes.mdx",
               "header_path": "Gateway",
-              "score": 0.6904,
+              "score": 0.7319,
               "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4000 | Unknown error | We're not sure what went wrong. Try reconnecting? | true |\n| 4001 | Unknown opcode | You sent an invalid [Gateway opcode](https://di"
             },
             {
               "source": "developers/topics/opcodes-and-status-codes.mdx",
               "header_path": "Gateway",
-              "score": 0.6872,
+              "score": 0.725,
               "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Close Event Codes\n| Code | Description | Explanation | Reconnect |\n|---|---|---|---|\n| 4014 | Disallowed intent(s) | You sent a disallowed intent for a [Gateway Intent](https://discord.com/developers/docs/events/gateway#gateway-intents). You "
             },
             {
               "source": "developers/topics/opcodes-and-status-codes.mdx",
               "header_path": "Gateway",
-              "score": 0.6638,
+              "score": 0.7094,
               "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Opcodes\n| Code | Name | Client Action | Description |\n|---|---|---|---|\n| 43 | Request Channel Info | Send | Request ephemeral channel data for channels in a guild. |\n\n###### Gateway Close Event Codes\n\nIn order to prevent broken reconnect loo"
             },
             {
-              "source": "developers/activities/how-activities-work.mdx",
-              "header_path": "Activity Lifecycle",
-              "score": 0.6555,
-              "preview": "How Activities Work\nSection: Activity Lifecycle\n\n5. **Disconnection and Errors:** Receiving a `[CLOSE, {message: string, code: number}]` message indicates an error or a need to restart the connection process.\n6. **Sending Errors or Close Requests:** To communicate an error or request a close from th"
+              "source": "developers/topics/opcodes-and-status-codes.mdx",
+              "header_path": "Gateway",
+              "score": 0.688,
+              "preview": "Opcodes and Status Codes\nSection: Gateway\n\n###### Gateway Opcodes\n\n###### Gateway Opcodes\n| Code | Name | Client Action | Description |\n|---|---|---|---|\n| 0 | Dispatch | Receive | An event was dispatched. |\n| 1 | Heartbeat | Send/Receive | Fired periodically by the client to keep the connection ali"
             }
           ]
         }
       ],
-      "final_answer": "The Gateway Close Event code for an invalid shard is **4010**, and the reconnect value is **false** (you should not attempt to reconnect automatically with that shard configuration) (source: developers/topics/opcodes-and-status-codes.mdx)."
+      "final_answer": "The Gateway Close Event code for **Invalid shard** is **4010**. \n\nYou **cannot** reconnect automatically when receiving this code (`Reconnect` is **false** because you sent an invalid shard when identifying).\n\n(source: developers/topics/opcodes-and-status-codes.mdx)"
     },
     {
       "id": "Q3",
@@ -155,7 +155,7 @@
         {
           "name": "get_time",
           "args": {},
-          "output": "Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:11:55 EET (UTC+0200)"
+          "output": "Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:49:43 EET (UTC+0200)"
         }
       ],
       "final_answer": "Today's date is Thursday, December 10, 2026."
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "final_answer": "Linked roles are a type of role in Discord that require a user to connect to 3rd-party services and meet defined criteria (such as simply connecting to the service, having a verified account, having certain stats, or having a minimum number of followers). \n\nApps can define their own role connection metadata, which server administrators can use to configure linked roles in servers where the app is installed. To support this, apps must set up an OAuth2 flow (including the `role_connections.write` scope) to allow users to authenticate, grant the required scope, and update their role connection information.\n\n(source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)"
+      "final_answer": "Linked roles are a type of role in Discord that require a user to connect to a 3rd-party service and meet defined criteria (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx). \n\nKey aspects of linked roles include:\n* **Criteria:** A role's criteria can simply require connecting to a service, or be more specific—such as having a verified account, specific stats, or a certain number of followers (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).\n* **App Metadata:** Apps can define their own role connection metadata, allowing server admins to configure linked roles in servers where the app is installed (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx).\n* **OAuth2 Flow:** Apps must set up an OAuth2 flow that requests the `role_connections.write` scope, allowing users to authenticate, grant the required scope, and update their role connection information (source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)."
     },
     {
       "id": "Q4b",
@@ -216,86 +216,48 @@
         {
           "name": "get_time",
           "args": {},
-          "output": "Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:12:07 EET (UTC+0200)"
+          "output": "Current date and time in Africa/Cairo: Thursday, 2026-12-10 19:49:54 EET (UTC+0200)"
         },
         {
           "name": "search_discord_docs",
           "args": {
-            "query": "configuring app metadata for linked roles .env variables"
+            "query": "linked roles tutorial .env variables"
           },
           "retrieved_chunks": [
             {
               "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
               "header_path": "Introduction",
-              "score": 0.8248,
+              "score": 0.7333,
               "preview": "Configuring App Metadata for Linked Roles\nSection: Introduction\n\nLinked roles are a type of role in Discord that requires a user to connect to 3rd-party services and meet defined criteria. A role's criteria could just include the user connecting to that service, but it's often more narrow—like havin"
-            },
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Running your app > Remix the project",
-              "score": 0.8146,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app > Remix the project\n\nAll of the files for the project are on the left-hand side. Here's a quick glimpse at the structure:\n\n```\n├── assets     -> images used in this tutorial\n├── src\n├──├── config.js  -> Parsing of local configuratio"
-            },
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Running your app",
-              "score": 0.8116,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app\n\nAll of the code used in the example app can be found in the [GitHub repository](https://github.com/discord/linked-roles-sample)."
-            },
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Registering your metadata schema",
-              "score": 0.8107,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Registering your metadata schema\n\nAs a one-time step, you must tell Discord which metadata fields you are going to allow admins to use for linked roles associated with your app.\n\nTo configure connection metadata for your app, you'll call the [PUT /u"
             },
             {
               "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
               "header_path": "Trying it out > Creating the linked role",
-              "score": 0.8066,
+              "score": 0.7181,
               "preview": "Configuring App Metadata for Linked Roles\nSection: Trying it out > Creating the linked role\n\nTo try out the app, we'll create a linked role in a server where you have admin permissions. Open up the **Server Settings**, select **Roles**, and click on `Create Role`.\n\nGive the role a name, save it, the"
-            }
-          ]
-        },
-        {
-          "name": "search_discord_docs",
-          "args": {
-            "query": "linked-roles-sample .env file configuration variables"
-          },
-          "retrieved_chunks": [
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Running your app > Remix the project",
-              "score": 0.7446,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app > Remix the project\n\nAll of the files for the project are on the left-hand side. Here's a quick glimpse at the structure:\n\n```\n├── assets     -> images used in this tutorial\n├── src\n├──├── config.js  -> Parsing of local configuratio"
-            },
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Introduction",
-              "score": 0.7276,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Introduction\n\nLinked roles are a type of role in Discord that requires a user to connect to 3rd-party services and meet defined criteria. A role's criteria could just include the user connecting to that service, but it's often more narrow—like havin"
-            },
-            {
-              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
-              "header_path": "Running your app",
-              "score": 0.7166,
-              "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app\n\nAll of the code used in the example app can be found in the [GitHub repository](https://github.com/discord/linked-roles-sample)."
             },
             {
               "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
               "header_path": "Running your app > Configure your app",
-              "score": 0.7159,
+              "score": 0.7117,
               "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app > Configure your app\n\nThere's already some code in your `server.js` file, but you’ll need your app’s token and ID to make requests. All of your credentials can be stored directly in the `.env` file.\n\n**Warning:**\nIt bears repeating "
             },
             {
               "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
               "header_path": "Running your app > Configure your app",
-              "score": 0.7094,
+              "score": 0.7088,
               "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app > Configure your app\n\nCopy the randomly generated UUID, and paste it into your `.env` as `COOKIE_SECRET`. Your `.env` should look something like this:\n\n```\nDISCORD_CLIENT_ID: <your OAuth2 client Id>\nDISCORD_CLIENT_SECRET: <your OAut"
+            },
+            {
+              "source": "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx",
+              "header_path": "Running your app",
+              "score": 0.7062,
+              "preview": "Configuring App Metadata for Linked Roles\nSection: Running your app\n\nAll of the code used in the example app can be found in the [GitHub repository](https://github.com/discord/linked-roles-sample)."
             }
           ]
         }
       ],
-      "final_answer": "The indexed documentation for the Configuring App Metadata for Linked Roles tutorial lists the following `.env` variables and structure:\n\n```env\n# Date: 2026-12-10\nDISCORD_CLIENT_ID: <your OAuth2 client Id>\nDISCORD_CLIENT_SECRET: <your OAuth2 client secret>\nDISCORD_TOKEN: <your bot token>\nDISCORD_REDIRECT_URI: https://<your-project-name>.glitch.me/discord-oauth-callback\nCOOKIE_SECRET: <random generated UUID>\n```\n\n(source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)"
+      "final_answer": "```env\n# Date: 2026-12-10\nDISCORD_CLIENT_ID: <your OAuth2 client Id>\nDISCORD_CLIENT_SECRET: <your OAuth2 client secret>\nDISCORD_TOKEN: <your bot token>\nDISCORD_REDIRECT_URI: https://<your-project-name>.glitch.me/discord-oauth-callback\nCOOKIE_SECRET: <random generated UUID>\n```\n\n(source: developers/tutorials/configuring-app-metadata-for-linked-roles.mdx)"
     },
     {
       "id": "Q5",
@@ -303,7 +265,7 @@
       "thread": "q5-greeting",
       "question": "Hi, what can you help me with?",
       "tool_calls": [],
-      "final_answer": "Hello! I can help you build Discord Activities and follow official Discord developer tutorials. Feel free to ask questions about building, configuring, or developing for Discord!"
+      "final_answer": "Hello! I can help you build Discord Activities and follow official Discord developer tutorials, as well as look up information from the Discord developer docs (including the Activities guides, tutorials, and Opcodes/Status Codes reference for Gateway, Voice, HTTP, JSON, and RPC). Just let me know what you're working on!"
     },
     {
       "id": "Q6",
@@ -317,7 +279,7 @@
           "output": "Overall status: All Systems Operational (indicator: none)\nAll 35 components are operational."
         }
       ],
-      "final_answer": "Discord's live service status is currently **All Systems Operational**. All components are functioning normally with no active incidents or outages reported."
+      "final_answer": "Discord is currently fully operational. All 35 components are reporting normal status with no active incidents or outages."
     }
   ]
 }
